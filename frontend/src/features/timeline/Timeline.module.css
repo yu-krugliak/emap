@@ -1,0 +1,491 @@
+/* Timeline bar docked beneath the map (flat, hairline borders, no shadow).
+   The activity ribbon is the visual centerpiece here, so keep surrounding controls understated. */
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px var(--sp-4) 6px;
+  background: var(--duty);
+  border-top: 1px solid var(--hairline);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--sp-4);
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  flex: none;
+}
+
+.play,
+.step {
+  display: inline-grid;
+  place-items: center;
+  height: 32px;
+  border-radius: var(--r-button);
+}
+
+.play {
+  width: 32px;
+  border: 0;
+  background: var(--moon);
+  color: var(--blackout);
+}
+
+.play svg {
+  width: 14px;
+  height: 14px;
+  fill: currentcolor;
+}
+
+.step {
+  width: 28px;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  font-size: var(--fs-16);
+  line-height: 1;
+}
+
+.step:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.play:disabled,
+.step:disabled {
+  opacity: 0.4;
+}
+
+.readout {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  min-width: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.moment {
+  font-size: var(--fs-21);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.band[data-history="true"] .moment {
+  color: var(--dusk);
+}
+
+.count {
+  color: var(--haze);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: auto;
+  flex: none;
+}
+
+/* Preset spans and the custom range button live together inside one pill container */
+.segmented {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+}
+
+.spans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.spanOption {
+  position: relative;
+}
+
+.spanOption input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.spanOption span {
+  display: block;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  color: var(--haze);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.spanOption:hover span {
+  color: var(--moon);
+}
+
+.spanOption input:checked + span {
+  background: var(--moon);
+  color: var(--blackout);
+  font-weight: 600;
+}
+
+.spanOption input:focus-visible + span {
+  box-shadow: var(--focus);
+}
+
+.customOption {
+  padding: 2px 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--haze);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.customOption:hover {
+  color: var(--moon);
+}
+
+.customOption[data-selected="true"] {
+  background: var(--moon);
+  color: var(--blackout);
+  font-weight: 600;
+}
+
+.customOption[aria-expanded="true"]:not([data-selected="true"]) {
+  color: var(--moon);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.periodButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.periodButton svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  transition: transform 0.15s;
+}
+
+.periodButton[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Inline custom range picker that expands inside the timeline bar */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-12);
+  color: var(--haze);
+}
+
+.field input {
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+  font-size: var(--fs-14);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+.editorActions {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.apply,
+.cancel {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-button);
+  font-weight: 600;
+}
+
+.apply {
+  border: 1px solid var(--moon);
+  background: var(--moon);
+  color: var(--blackout);
+}
+
+.cancel {
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--fs-12);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--moon);
+  background: transparent;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+.track {
+  position: relative;
+  height: 52px;
+  border-radius: 2px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Oversized hit target so you can grab the cursor cleanly even at the very left/right edges */
+.track::before {
+  content: "";
+  position: absolute;
+  inset: -6px -12px;
+}
+
+.track:has(.input:focus-visible) {
+  box-shadow: var(--focus);
+}
+
+.ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.baseline {
+  stroke: var(--hairline-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Dim everything to the right of the cursor in history mode (events that haven't happened yet) */
+.after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--duty) 68%, transparent);
+  pointer-events: none;
+}
+
+.cursor {
+  position: absolute;
+  top: -4px;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--moon);
+  pointer-events: none;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: 0 0 0 2px var(--duty);
+}
+
+.band[data-history="true"] .cursor {
+  background: var(--dusk);
+}
+
+/* Invisible native range input layered over the ribbon for keyboard and screen-reader support */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  appearance: none;
+  background: transparent;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-2);
+  color: var(--haze);
+  background: color-mix(in srgb, var(--duty) 85%, transparent);
+}
+
+.empty button {
+  padding: 4px 12px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+  font-weight: 600;
+}
+
+.axis {
+  position: relative;
+  height: 16px;
+  font-size: var(--fs-12);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tick,
+.dayTick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+.dayTick {
+  color: var(--haze);
+  font-weight: 600;
+}
+
+.startTick,
+.endTick {
+  position: absolute;
+  top: 0;
+  color: var(--haze);
+}
+
+.startTick {
+  left: 0;
+}
+
+.endTick {
+  right: 0;
+}
+
+.band[data-history="true"] .startTick,
+.band[data-history="true"] .endTick {
+  color: var(--moon);
+  font-weight: 600;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--dim);
+}
+
+/* Compact 2-row layout used inside the mobile bottom sheet header */
+.compact {
+  gap: 4px;
+  padding: 2px var(--sp-3) 6px;
+  border-top: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.compact .head {
+  gap: var(--sp-2);
+}
+
+.compact .readout {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.compact .moment {
+  font-size: var(--fs-16);
+}
+
+.compact .count {
+  font-size: var(--fs-12);
+}
+
+.compact .track {
+  height: 32px;
+}
+
+.compact .empty {
+  font-size: var(--fs-12);
+}
+
+.compact .spans {
+  align-self: flex-start;
+  padding: 2px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-pill);
+}
+
+.compact .field {
+  flex: 1 1 140px;
+}
+
+.compact .empty button {
+  padding: 2px 8px;
+}

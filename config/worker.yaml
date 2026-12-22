@@ -1,0 +1,125 @@
+# tg-worker settings: model IDs, thresholds, weights, and TTLs. Tweak behavior here
+# instead of in code. Baked into the Docker image, so rebuild after editing.
+
+models:
+  openrouter_base_url: https://openrouter.ai/api
+  decision_model: google/gemini-decision-1
+  decision_fallback_model: null
+  decision_military_threshold: 0.90
+  decision_civilian_threshold: 0.55
+  decision_timeout_seconds: 15.0
+  extraction_model: google/gemini-3.8-flash
+  extraction_fallback_model: null
+  extraction_timeout_seconds: 30.0
+  max_retries: 4
+  retry_base_seconds: 2.0
+  retry_max_seconds: 30.0
+  max_concurrent_requests: 4
+  min_request_interval_seconds: 0.35
+
+queue:
+  batch_size: 4
+  concurrency: 4
+  max_attempts: 5
+  lease_timeout_seconds: 120.0
+  poll_interval_seconds: 5.0
+  reaper_interval_seconds: 30.0
+  expire_interval_seconds: 30.0
+
+context:
+  reply_max_depth: 3
+  recent_window_minutes: 15
+  recent_limit: 5
+
+credibility:
+  w_source_trust: 0.35
+  w_independent_sources: 0.30
+  w_detail_consistency: 0.15
+  w_temporal_proximity: 0.10
+  w_uncertainty_penalty: -0.10
+  # Diminishing-returns curve for multiple independent sources: 1 - exp(-alpha * (k - 1)).
+  sources_decay_alpha: 1.2
+  # Decay constant (in seconds) for how close in time reports need to be.
+  temporal_tau_seconds: 600.0
+  # Minimum trust score for a community event to show up on the community layer (checked by the API).
+  display_threshold: 0.75
+
+merge:
+  # How far back to look when merging duplicate events (same threat, place, and vector).
+  window_minutes: 10
+  # Saturation rate lambda for boosting trust across matching reports:
+  # T(k) = min(0.999, t0 + (1 - t0) * (1 - exp(-lambda * (k - 1)))).
+  trust_decay_lambda: 1.0
+  # Fallback poll interval (seconds) in case we miss a Postgres NOTIFY.
+  poll_interval_seconds: 5.0
+  # Cap on how many distinct merge keys we handle in one pass.
+  batch_size: 32
+
+# Speed-based TTL overrides per threat subtype and scope (local point vs whole oblast/region).
+subtype_ttls:
+  jet_drone:
+    local_minutes: 5
+    regional_minutes: 8
+  drone:
+    local_minutes: 20
+    regional_minutes: 35
+  fpv_drone:
+    local_minutes: 10
+    regional_minutes: 10
+  cruise_missile:
+    local_minutes: 5
+    regional_minutes: 8
+  missile:
+    local_minutes: 5
+    regional_minutes: 8
+  ballistic_missile:
+    local_minutes: 5
+    regional_minutes: 5
+  aeroballistic_missile:
+    local_minutes: 5
+    regional_minutes: 5
+  unspecified:
+    local_minutes: 5
+    regional_minutes: 5
+
+categories:
+  air_alert:
+    label_uk: Повітряна тривога
+    color: "#E53935"
+    ttl_minutes: 60
+  drone:
+    label_uk: Безпілотники
+    color: "#FB8C00"
+    ttl_minutes: 35
+  missile:
+    label_uk: Ракети
+    color: "#D32F2F"
+    ttl_minutes: 8
+  kab:
+    label_uk: Керовані авіабомби
+    color: "#C62828"
+    ttl_minutes: 20
+  fire:
+    label_uk: Пожежа
+    color: "#F4511E"
+    ttl_minutes: 180
+  infrastructure:
+    label_uk: Аварія інфраструктури
+    color: "#8E24AA"
+    ttl_minutes: 240
+  natural:
+    label_uk: Природна НС
+    color: "#00897B"
+    ttl_minutes: 360
+  technogenic:
+    label_uk: Техногенна НС
+    color: "#6D4C41"
+    ttl_minutes: 360
+  transport:
+    label_uk: Транспортна подія
+    color: "#1E88E5"
+    ttl_minutes: 240
+  other:
+    label_uk: Інше
+    color: "#546E7A"
+    ttl_minutes: 60

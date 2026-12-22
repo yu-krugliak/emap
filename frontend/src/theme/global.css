@@ -1,0 +1,265 @@
+@import "leaflet/dist/leaflet.css";
+@import "./tokens.css";
+
+/* Self-hosted Fixel Text (MacPaw, SIL OFL 1.1, see fonts/OFL.txt) so it complies with our strict CSP */
+@font-face {
+  font-family: "Fixel Text";
+  src: url("./fonts/FixelText-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fixel Text";
+  src: url("./fonts/FixelText-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fixel Text";
+  src: url("./fonts/FixelText-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--blackout);
+  color: var(--moon);
+  font-family: var(--font);
+  font-size: var(--fs-14);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Leaflet dark overrides --- */
+.leaflet-container {
+  background: var(--blackout);
+  font-family: var(--font);
+}
+
+.leaflet-control-attribution {
+  background: rgb(14 22 36 / 80%) !important;
+  color: var(--dim) !important;
+  font-size: 10px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--haze) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--duty);
+  color: var(--moon);
+  border-bottom-color: var(--hairline);
+}
+
+.leaflet-bar {
+  border: 1px solid var(--hairline) !important;
+  border-radius: var(--r-button) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-overlay) !important;
+}
+
+.region-tooltip {
+  background: var(--duty);
+  color: var(--moon);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-button);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--fs-12);
+}
+
+.region-tooltip::before {
+  display: none;
+}
+
+/* Invert and tint light OSM tiles into a muted dark blue so threat markers pop out clearly */
+.tiles-darkened {
+  filter: invert(1) hue-rotate(180deg) brightness(0.7) contrast(0.88) saturate(0.2) sepia(0.6)
+    hue-rotate(185deg) saturate(1.6);
+}
+
+/* Kill Chrome's rectangular focus box around clicked SVG paths; keyboard users pick regions
+   from the filter rail instead, and selected polygons already have their own highlight border */
+.leaflet-container path.leaflet-interactive:focus {
+  outline: none;
+}
+
+/* Oblast polygons; #alert-stripes is defined in the hidden AlertPatterns <svg> in main.tsx */
+path.region {
+  transition:
+    fill-opacity 0.2s,
+    stroke 0.2s;
+}
+
+path.region--partial {
+  fill: url(#alert-stripes) !important;
+  fill-opacity: 1 !important;
+}
+
+/* --- Event markers --- */
+.ev-marker {
+  --c: var(--haze);
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+
+.ev-marker__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 22%, var(--blackout));
+  border: 2px solid var(--c);
+  display: grid;
+  place-items: center;
+  color: var(--c);
+  box-shadow: 0 2px 8px rgb(3 7 15 / 60%);
+}
+
+.ev-marker--community .ev-marker__ring {
+  border-style: dashed;
+  background: rgb(14 22 36 / 85%);
+}
+
+.ev-marker__ring svg {
+  width: 16px;
+  height: 16px;
+  fill: currentcolor;
+}
+
+.ev-marker__trust {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 2px);
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  border: 1px dashed var(--hairline-strong);
+  color: var(--haze);
+  font-size: 9px;
+  line-height: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ev-marker__impact {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  width: 14px;
+  height: 14px;
+  color: var(--impact);
+  filter: drop-shadow(0 0 2px var(--blackout));
+}
+
+.ev-marker__impact svg {
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+}
+
+.ev-marker--fresh::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  animation: pulse 1.6s ease-out 1 forwards;
+  pointer-events: none;
+}
+
+.ev-marker--selected .ev-marker__ring {
+  box-shadow:
+    0 0 0 3px var(--blackout),
+    0 0 0 5px var(--moon);
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.ev-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+.ev-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--c);
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-marker--fresh::after {
+    animation: none;
+    opacity: 0.8;
+    transform: scale(1.35);
+  }
+
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,119 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-height: 0;
+}
+
+.group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-height: 0;
+}
+
+.group legend {
+  padding: 0 0 var(--sp-2);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.search {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+}
+
+.regions {
+  display: flex;
+  flex-direction: column;
+  max-height: 34vh;
+  overflow-y: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-button);
+}
+
+.region {
+  text-align: left;
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  font-size: var(--fs-14);
+}
+
+.region:last-child {
+  border-bottom: 0;
+}
+
+.region:hover {
+  background: var(--raised);
+}
+
+.region[aria-checked="true"] {
+  background: var(--moon-soft);
+  color: var(--moon);
+  font-weight: 600;
+}
+
+.none {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--dim);
+  font-size: var(--fs-14);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  --c: #90a4ae;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+  font-size: var(--fs-14);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 20%, var(--duty));
+}
+
+.chipIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--c);
+}
+
+.count {
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--raised);
+  font-size: var(--fs-12);
+  text-align: center;
+  color: var(--haze);
+}
+
+.reset {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--moon);
+  font-weight: 600;
+}

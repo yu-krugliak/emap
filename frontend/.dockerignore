@@ -1,0 +1,13 @@
+# Allowlist: only what the build needs.
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig.json
+!public/
+!src/
+!nginx/
+**/*.test.ts
+**/*.test.tsx
+src/test/

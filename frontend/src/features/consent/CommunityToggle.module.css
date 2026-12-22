@@ -1,0 +1,42 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--raised);
+  font-size: var(--fs-14);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--raised);
+  border: 1px dashed var(--hairline-strong);
+  transition: background 0.15s;
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dim);
+  transition: transform 0.15s;
+}
+
+.toggle[aria-checked="true"] .track {
+  background: var(--moon-soft);
+  border-color: var(--moon);
+}
+
+.toggle[aria-checked="true"] .thumb {
+  transform: translateX(12px);
+  background: var(--moon);
+}

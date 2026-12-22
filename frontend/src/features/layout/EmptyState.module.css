@@ -1,0 +1,22 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  color: var(--haze);
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.action {
+  padding: 6px 14px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--moon);
+  background: var(--moon-soft);
+  color: var(--moon);
+  font-weight: 600;
+}

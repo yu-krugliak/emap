@@ -1,0 +1,255 @@
+{
+  "app": {
+    "title": "Emergency map of Ukraine",
+    "short": "Emergency map"
+  },
+  "status": {
+    "connecting": "Connecting…",
+    "live": "Live",
+    "reconnecting": "Reconnecting…",
+    "offline": "Offline"
+  },
+  "layer": {
+    "community": "Community",
+    "communityHint": "Show system-checked posts from unofficial channels"
+  },
+  "lang": {
+    "label": "Language",
+    "switchTo": "УКР",
+    "switchToFull": "Українською"
+  },
+  "tabs": {
+    "log": "Log",
+    "archive": "Archive",
+    "label": "Events panel"
+  },
+  "filters": {
+    "title": "Filters",
+    "open": "Filters",
+    "done": "Done",
+    "region": "Oblast",
+    "allUkraine": "All of Ukraine",
+    "searchRegion": "Search oblast",
+    "noRegion": "No oblast found",
+    "categories": "Categories",
+    "reset": "Reset filters",
+    "active_one": "{{count}} filter",
+    "active_other": "{{count}} filters"
+  },
+  "offline": {
+    "banner": "No connection to the server. Retrying…",
+    "retry": "Retry now"
+  },
+  "loading": "Loading…",
+  "log": {
+    "heading": "Events: {{region}}",
+    "loadMore": "Show more",
+    "active": "Active",
+    "ended": "Ended {{time}}",
+    "empty": "No events in the last 12 hours",
+    "sources_one": "{{count}} source",
+    "sources_other": "{{count}} sources",
+    "open": "Open event: {{title}}"
+  },
+  "card": {
+    "back": "Back to list",
+    "started": "Started",
+    "lastSeen": "Last report",
+    "expires": "Valid until",
+    "ended": "Ended",
+    "severity": "Scale",
+    "region": "Oblast",
+    "places": "Places",
+    "direction": "Direction",
+    "trust": "Trust",
+    "official": "Official",
+    "unverified": "Unverified",
+    "impact": "Impact reported",
+    "inherited": "Some details were taken from the channel's earlier posts",
+    "factors": "How trust was scored",
+    "sources": "Posts",
+    "openTelegram": "Open in Telegram",
+    "privateChannel": "Private channel, no link",
+    "notFound": "Event not found or hidden",
+    "report": "Report a problem with this event",
+    "locate": "Show on map"
+  },
+  "role": {
+    "primary": "First report",
+    "corroboration": "Corroboration",
+    "official_confirmation": "Official confirmation",
+    "edit_update": "Update"
+  },
+  "severity": {
+    "object": "Single site",
+    "local": "Local",
+    "regional": "Regional",
+    "state": "Nationwide"
+  },
+  "vector": {
+    "trajectory": "Trajectory",
+    "heading_ray": "Heading",
+    "approach_ray": "Approach",
+    "locus": "Area",
+    "country": "Whole country"
+  },
+  "compass": {
+    "n": "north",
+    "ne": "north-east",
+    "e": "east",
+    "se": "south-east",
+    "s": "south",
+    "sw": "south-west",
+    "w": "west",
+    "nw": "north-west"
+  },
+  "factor": {
+    "official_override": "Official source",
+    "source_trust": "Source reliability",
+    "independent_sources": "Independent sources",
+    "detail_consistency": "Consistent details",
+    "temporal_proximity": "Close in time",
+    "uncertainty": "Hedged wording"
+  },
+  "category": {
+    "air_alert": "Air raid alert",
+    "drone": "Drones",
+    "missile": "Missiles",
+    "kab": "Guided bombs",
+    "fire": "Fire",
+    "infrastructure": "Infrastructure failure",
+    "natural": "Natural emergency",
+    "technogenic": "Industrial emergency",
+    "transport": "Transport incident",
+    "other": "Other"
+  },
+  "subtype": {
+    "shahed": "Shahed / UAV",
+    "jet_drone": "Jet UAV",
+    "recon_drone": "Recon UAV",
+    "fpv_drone": "FPV drone",
+    "drone": "UAV",
+    "cruise_missile": "Cruise missile",
+    "ballistic_missile": "Ballistic missile",
+    "aeroballistic_missile": "Aeroballistic missile",
+    "anti_ship_missile": "Anti-ship missile",
+    "missile": "Missile",
+    "kab": "Guided bomb",
+    "mlrs": "MLRS",
+    "artillery": "Artillery",
+    "unspecified": "Unknown weapon"
+  },
+  "archive": {
+    "total_one": "{{count}} event found",
+    "total_other": "{{count}} events found",
+    "empty": "No events in this period",
+    "jumpLatest": "Go to the latest event",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "{{page}} / {{pages}}",
+    "heading": "Events in {{range}}"
+  },
+  "consent": {
+    "title": "Show community reports?",
+    "body1": "These events come from unofficial Telegram channels. The system scores trust in each event from 0 to 100 % using source reliability, the number of independent reports, consistency of details and closeness in time.",
+    "body2": "Only events with trust of at least {{threshold}} % are shown. On the map they have a dashed outline and an “Unverified” label.",
+    "body2All": "All community events are shown, with no trust threshold. On the map they have a dashed outline, an “Unverified” label and their trust score.",
+    "body3": "Unverified data can be wrong. Do not base decisions about your safety on it alone.",
+    "accept": "Show",
+    "decline": "Official only"
+  },
+  "feedback": {
+    "open": "Feedback",
+    "title": "Report a problem",
+    "type": "What is wrong?",
+    "types": {
+      "geo_error": "Wrong location",
+      "wrong_category": "Wrong category",
+      "new_source": "Suggest a source",
+      "other": "Other"
+    },
+    "description": "Description",
+    "counter": "{{count}} / {{max}}",
+    "minHint": "At least {{min}} characters",
+    "attach": "About event #{{id}}",
+    "submit": "Send",
+    "cancel": "Cancel",
+    "sent": "Thank you! Your report was sent.",
+    "rateLimited": "Too many reports. Try again in {{minutes}} min.",
+    "failed": "Could not send. Try again later.",
+    "invalid": "Check the form fields.",
+    "privacy": "We do not store your IP address or any other data about you."
+  },
+  "legend": {
+    "title": "Legend",
+    "show": "Show legend",
+    "hide": "Hide legend",
+    "categories": "Categories",
+    "status": "Status",
+    "official": "Official source",
+    "community": "Community, unverified",
+    "impact": "Impact reported",
+    "fresh": "New, under 5 min",
+    "alertActive": "Air raid alert",
+    "alertPartial": "Alert in part of the oblast",
+    "trajectory": "Trajectory",
+    "ray": "Heading or approach"
+  },
+  "alerts": {
+    "updated": "Alerts as of {{time}}",
+    "off": "Alert layer is off",
+    "stale": "Alert data is out of date",
+    "liveOnly": "Alerts are shown live only"
+  },
+  "banner": {
+    "country": "Nationwide"
+  },
+  "map": {
+    "label": "Event map",
+    "selectRegion": "Oblast: {{name}}"
+  },
+  "disclaimer": "Collected automatically from public Telegram channels; may be inaccurate or delayed. This is not an official warning system: always follow air raid sirens and State Emergency Service instructions.",
+  "sheet": {
+    "expand": "Expand panel",
+    "collapse": "Collapse panel"
+  },
+  "close": "Close",
+  "trust": "Trust {{value}} %",
+  "timeline": {
+    "label": "Timeline",
+    "cursor": "Moment on the map",
+    "play": "Play",
+    "pause": "Pause",
+    "stepBack": "Back {{step}}",
+    "stepForward": "Forward {{step}}",
+    "span": "Period",
+    "spans": {
+      "6h": "6 h",
+      "24h": "24 h",
+      "3d": "3 days",
+      "7d": "7 days"
+    },
+    "live": "Live",
+    "now": "now",
+    "count_one": "{{count}} event on the map",
+    "count_other": "{{count}} events on the map",
+    "empty": "No events in this period",
+    "jumpLatest": "Go to the latest event",
+    "noneAtAll": "No events yet",
+    "truncated": "Showing the first {{count}} events",
+    "history": "Archive {{time}}",
+    "backToLive": "Back to live",
+    "showOn": "Show on the timeline",
+    "custom": "Custom period…",
+    "editRange": "Change period",
+    "from": "From",
+    "to": "To",
+    "apply": "Show",
+    "cancel": "Cancel",
+    "invalidRange": "Start must be before end",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  }
+}

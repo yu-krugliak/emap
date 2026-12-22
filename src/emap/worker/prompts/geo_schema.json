@@ -1,0 +1,118 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["places", "features"],
+  "properties": {
+    "places": {
+      "type": "array",
+      "description": "Every location mentioned in the post, one entry per distinct location, in order of first mention.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text", "name", "kind", "part", "parent"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "p1, p2, ... in order of first mention."
+          },
+          "text": {
+            "type": "string",
+            "description": "The first mention copied character for character, in its case form: \"Любеча\", \"Київщину\", \"Миколаївської області\". Place words only, without prepositions (\"в р-ні\", \"повз\", \"на\", \"курсом на\") or type abbreviations (\"м.\", \"с.\", \"смт.\", \"н.п.\")."
+          },
+          "name": {
+            "type": "string",
+            "description": "Nominative Ukrainian form: \"Любеч\", \"Київська область\" (for Київщина, Київська обл.), \"Чорне море\", \"Індустріальний район\", \"станція метро Лісова\". Places abroad in Ukrainian spelling: \"Брянськ\"."
+          },
+          "kind": {
+            "enum": ["settlement", "city_district", "street", "landmark", "road", "hromada", "raion", "oblast", "water", "foreign", "unknown"],
+            "description": "settlement: city, town or village. city_district: a district of a city. street: street or avenue. landmark: metro station, bridge, plant, airport. road: a road or highway. hromada: territorial community. raion: administrative district of an oblast (not a city_district). oblast: region. water: sea, reservoir, river. foreign: outside Ukraine. unknown: none of these."
+          },
+          "part": {
+            "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW", "center", null],
+            "description": "The side of the unit when the text names one: \"південь Миколаївщини\" -> S (text \"південь Миколаївщини\", name \"Миколаївська область\"). Otherwise null."
+          },
+          "parent": {
+            "type": ["string", "null"],
+            "description": "The unit the text itself attaches the place to, in the nominative: a prefix (\"Чернігівщина: ... Любеча\" -> \"Чернігівська область\"), brackets (\"Копайгорода (Вінниччина)\" -> \"Вінницька область\"), a genitive (\"Індустріальному районі Харкова\" -> \"Харків\", \"села Збиранка Львівської громади\" -> \"Львівська громада\"). Null when the text gives none."
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "description": "One entry per threat object or event. Usually one; two groups moving differently are two.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["threat", "impact", "geometry", "locus", "vector"],
+        "properties": {
+          "threat": {
+            "enum": ["drone", "jet_drone", "fpv_drone", "cruise_missile", "ballistic_missile", "aeroballistic_missile", "missile", "kab", "aviation", "artillery", "unspecified", "fire", "infrastructure", "natural", "technogenic", "transport", "other"],
+            "description": "drone: 🛵, БпЛА, шахед, мопед. jet_drone: 🏍, реактивний БпЛА, реактив. fpv_drone: FPV. cruise_missile: крилаті ракети, Калібр, Х-101, 🚀 Бандероль. ballistic_missile: ☄️, балістика, Іскандер. aeroballistic_missile: Кинджал. missile: 🚀 or a missile of unstated type. kab: 💣, КАБ. aviation: 🛫, тактична авіація. artillery: обстріл, РСЗВ. unspecified: an attack or threat whose weapon the post does not name. fire, infrastructure, natural, technogenic, transport, other: non-military events."
+          },
+          "impact": {
+            "type": "boolean",
+            "description": "true only for the place of a hit, explosion or damage; false for positions, paths, targets and threatened areas."
+          },
+          "geometry": {
+            "enum": ["locus", "vector", "country"],
+            "description": "vector: movement or direction (requires at least one of from, via, to, heading, approach_from). locus: a static place or area without movement/direction (a hit, an incident, a sector, a threatened area, 'над X' / 'в р-ні X' alone). country: Ukraine as a whole, no place named."
+          },
+          "locus": {"anyOf": [{"$ref": "#/$defs/locus"}, {"type": "null"}]},
+          "vector": {"anyOf": [{"$ref": "#/$defs/vector"}, {"type": "null"}]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "locus": {
+      "type": "object",
+      "description": "Where something is: the places and how they combine. Filled only when geometry is locus, or as vector.position.",
+      "additionalProperties": false,
+      "required": ["places", "relation"],
+      "properties": {
+        "places": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Place ids."
+        },
+        "relation": {
+          "enum": ["at", "near", "past", "border", "sector"],
+          "description": "at: the place itself (several places: multiple points or intersection). near: в р-ні, біля, поблизу. past: повз, when no path is given. border: на межі A та B, all units. sector: сектор A - B - C, all places."
+        }
+      }
+    },
+    "vector": {
+      "type": "object",
+      "description": "Movement, filled only when geometry is vector. position: where the object is now (в р-ні X -> near; над X, у X -> at), null if not said.",
+      "additionalProperties": false,
+      "required": ["position", "from", "via", "to", "heading", "approach_from"],
+      "properties": {
+        "position": {"anyOf": [{"$ref": "#/$defs/locus"}, {"type": "null"}]},
+        "from": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Place ids it comes from: з X, з акваторії X. Empty if none."
+        },
+        "via": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Place ids it passes (повз X), in the order travelled."
+        },
+        "to": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Place ids it heads to: на X, курсом на X, у напрямку X. When a broader unit is narrowed by a specific place inside it (на Київщину, курсом на Фастів; на Полтавщину (Заводське)), put only the specific place in to. Empty if none."
+        },
+        "heading": {
+          "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW", null],
+          "description": "The compass course it moves on, as written: курс північно-західний -> NW, курсом на захід -> W, з півночі на південь -> S. Otherwise null."
+        },
+        "approach_from": {
+          "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW", null],
+          "description": "The side it comes from, as written: зі сходу -> E, з півночі на південь -> N. Otherwise null."
+        }
+      }
+    }
+  }
+}

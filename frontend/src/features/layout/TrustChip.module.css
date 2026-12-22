@@ -1,0 +1,21 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: var(--fs-12);
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.official {
+  background: color-mix(in srgb, var(--moon) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--moon) 55%, transparent);
+  color: var(--moon);
+}
+
+.community {
+  border: 1px dashed var(--hairline-strong);
+  color: var(--haze);
+}

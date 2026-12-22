@@ -1,0 +1,61 @@
+/* Theme tokens. Dark blue monochrome UI chrome so the bright category colors (from the API)
+   stand out cleanly. --moon highlights interactive focus/selection; --dusk signals history mode
+   so past views don't get mistaken for live.
+   Keep theme/map.ts in sync for the hex values Leaflet needs directly in JS. */
+:root {
+  color-scheme: dark;
+
+  /* Background and border layers, darkest to lightest */
+  --blackout: #0e1624;
+  --duty: #152033;
+  --raised: #1c2a41;
+  --hairline: #2b3b55;
+  --hairline-strong: #3a4d6b;
+
+  /* Foreground text and accents */
+  --moon: #e9eef5;
+  --moon-soft: rgb(233 238 245 / 10%);
+  --haze: #93a3b8;
+  /* Muted text tuned bright enough to hold 4.5:1 contrast at 12px on our dark surfaces */
+  --dim: #7e8ea5;
+  --dusk: #a99cff;
+  --dusk-soft: rgb(169 156 255 / 14%);
+
+  /* Status colors */
+  --live: #46d18a;
+  --impact: #f2c14e;
+  --error: #ff6b6b;
+  --alert: #e53935;
+
+  --font: "Fixel Text", "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-21: 1.3125rem;
+  --fs-28: 1.75rem;
+
+  /* Docked panels stay sharp-cornered; floating map overlays get rounded corners + shadow */
+  --r-overlay: 10px;
+  --r-button: 6px;
+  --r-pill: 999px;
+  --shadow-overlay: 0 12px 32px rgb(3 7 15 / 55%);
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+
+  --focus: 0 0 0 2px var(--blackout), 0 0 0 4px var(--moon);
+
+  --topbar-h: 48px;
+  --footer-h: 30px;
+  --panel-w: 384px;
+  --rail-w: 256px;
+
+  --z-map-ui: 500;
+  --z-panel: 600;
+  --z-overlay: 900;
+  --z-dialog: 1000;
+  --z-toast: 1100;
+}

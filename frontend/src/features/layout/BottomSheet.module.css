@@ -1,0 +1,55 @@
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-overlay) var(--r-overlay) 0 0;
+  background: var(--duty);
+  border-top: 1px solid var(--hairline-strong);
+  box-shadow: 0 -8px 24px rgb(3 7 15 / 50%);
+  transition: height 0.2s ease;
+}
+
+/* Peek height is sized to fit the drag handle, timeline bar, and tab strip */
+.sheet[data-state="peek"] {
+  height: 212px;
+}
+
+.sheet[data-state="half"] {
+  height: 50%;
+}
+
+.sheet[data-state="full"] {
+  height: calc(100% - 8px);
+}
+
+.handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+.grip {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+}
+
+.header {
+  flex: none;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

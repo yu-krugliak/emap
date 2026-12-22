@@ -1,0 +1,11 @@
+# Allowlist for api/Dockerfile (context: repo root). Secrets (.env*, *.session*, data/) can
+# never reach the build context this way.
+*
+!api/global.json
+!api/Directory.Build.props
+!api/Directory.Packages.props
+!api/.editorconfig
+!api/src/
+!config/worker.yaml
+**/bin
+**/obj

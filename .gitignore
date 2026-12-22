@@ -1,0 +1,38 @@
+# downloadable OSM PBF extracts
+*.osm.pbf
+*.pbf
+
+# secrets and runtime state — never commit
+.env
+*.session
+*.session-journal
+data/session/
+data/tls/
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# .NET
+api/**/bin/
+api/**/obj/
+api/TestResults/
+*.user
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+*.local
+
+# editors
+.idea/
+.vscode/

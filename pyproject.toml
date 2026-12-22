@@ -1,0 +1,91 @@
+[project]
+name = "emap"
+version = "0.1.0"
+description = "Emergency map of Ukraine: ingestion and processing of open-source messages"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "telethon~=1.46.0",  # we hook into Telethon internals, so keep the minor version pinned
+    "asyncpg>=0.30",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0.2",
+    "opentelemetry-sdk~=1.45.2",
+    "opentelemetry-exporter-otlp-proto-http~=1.45.2",  # keep matched with the SDK version
+    "geoalchemy2>=0.21.0",
+    "shapely>=2.2.0",
+    "httpx>=0.29.0",
+]
+
+[project.scripts]
+emap = "emap.ingest.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "testcontainers[postgres]>=4.15",
+    "pre-commit>=4.0",
+    "types-PyYAML",
+    "asyncpg-stubs",
+    "python-dotenv",
+]
+gazetteer = [
+    "openpyxl>=3.1.5",
+    "osmium>=4.3.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/emap"]
+
+# --- ruff
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S608"]
+"alembic/**" = ["S608"]
+# POC scripts have Ukrainian text (RUF001/RUF003), long lines, asserts, and seeded RNG on purpose.
+"poc/**" = ["E501", "RUF001", "RUF003", "S101", "S311"]
+# Gazetteer and worker code have Ukrainian/Russian place names, comments, and regexes.
+"src/emap/gazetteer/**" = ["RUF001", "RUF003"]
+"src/emap/worker/**" = ["RUF001", "RUF003"]
+"tests/unit/test_gazetteer.py" = ["RUF001"]
+"tests/unit/test_worker*.py" = ["RUF001"]
+"tests/integration/test_worker*.py" = ["RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["emap"]
+
+# --- mypy
+[tool.mypy]
+python_version = "3.14"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["telethon.*", "testcontainers.*", "shapely.*", "osmium.*"]
+ignore_missing_imports = true
+
+# --- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: needs Docker (testcontainers PostGIS)"]
+addopts = "-ra --strict-markers"

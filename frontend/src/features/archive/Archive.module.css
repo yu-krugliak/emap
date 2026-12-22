@@ -1,0 +1,54 @@
+.archive {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-3) 0;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--moon);
+  font-variant-numeric: tabular-nums;
+}
+
+.note,
+.total {
+  margin: 0;
+  padding: var(--sp-3);
+  color: var(--dim);
+  font-size: var(--fs-14);
+}
+
+.total {
+  padding-top: 2px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+}
+
+.pager button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-button);
+  border: 1px solid var(--hairline-strong);
+  background: var(--raised);
+  font-size: var(--fs-16);
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
